@@ -15,12 +15,18 @@ if [ -z "${TEST_DATABASE_URL:-}" ]; then
     BIN="$BIN/"
   fi
   DATA=".testdb/data"
-  if [ ! -f "$DATA/PG_VERSION" ]; then
-    mkdir -p .testdb
-    "${BIN}initdb" -D "$DATA" -U postgres -A trust -E UTF8 >/dev/null
+  # PostgreSQL refuses to run as root (e.g. in a container): run the server as "nobody" then.
+  AS=""
+  mkdir -p .testdb
+  if [ "$(id -u)" = 0 ]; then
+    AS="runuser -u nobody --"
+    chown nobody .testdb
   fi
-  if ! "${BIN}pg_ctl" -D "$DATA" status >/dev/null 2>&1; then
-    "${BIN}pg_ctl" -D "$DATA" -o "-p $PORT -c timezone=UTC -c fsync=off" -l .testdb/server.log -w start >/dev/null 2>&1 </dev/null
+  if [ ! -f "$DATA/PG_VERSION" ]; then
+    $AS "${BIN}initdb" -D "$DATA" -U postgres -A trust -E UTF8 >/dev/null
+  fi
+  if ! $AS "${BIN}pg_ctl" -D "$DATA" status >/dev/null 2>&1; then
+    $AS "${BIN}pg_ctl" -D "$DATA" -o "-p $PORT -c timezone=UTC -c fsync=off" -l .testdb/server.log -w start >/dev/null 2>&1 </dev/null
   fi
   export TEST_DATABASE_URL="postgres://postgres@localhost:$PORT/spa_test"
   export TESTDB_RECREATE=1
