@@ -33,6 +33,7 @@ export async function resetTestData() {
   await admin.from('payments').delete().neq('id', NIL);
   await admin.from('cash_closings').delete().neq('day', '1900-01-01');
   await admin.from('app_settings').delete().neq('key', '');
+  await admin.from('public_rate_hits').delete().neq('key', '');
   await admin.from('booking_events').delete().neq('id', 0);
   await admin.from('bookings').delete().neq('id', NIL);
   await admin.from('customer_private_notes').delete().neq('id', NIL);

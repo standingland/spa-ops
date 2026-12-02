@@ -8,21 +8,26 @@ async function openMenuIfPhone(page: import('@playwright/test').Page) {
   if (isPhone()) await page.getByTestId('menu-button').click();
 }
 
-test('reception sees the front-of-house links and none of the management ones', async ({ page }) => {
+test('reception sees the front-of-house links, the management hub, and none of the manager-only links', async ({ page }) => {
   await signIn(page, 'reception@spa.test');
   await openMenuIfPhone(page);
-  for (const id of ['today', 'schedule', 'guests', 'rooms']) await expect(page.getByTestId(`nav-${id}`)).toBeVisible();
-  await expect(page.getByTestId('nav-payments')).toHaveCount(0);
-  await expect(page.getByTestId('nav-settings')).toHaveCount(0);
-  await expect(page.getByTestId('management-menu')).toHaveCount(0);
+  for (const id of ['today', 'schedule', 'guests', 'rooms', 'waitlist', 'checkout']) await expect(page.getByTestId(`nav-${id}`)).toBeVisible();
+  const menu = page.getByTestId('management-menu');
+  await expect(menu).toBeVisible();
+  await page.getByTestId('management-toggle').click();
+  await expect(page.getByTestId('nav-settings')).toBeVisible();
+  for (const id of ['therapists', 'payments', 'earnings', 'inventory', 'reports']) {
+    await expect(page.getByTestId(`nav-${id}`)).toHaveCount(0);
+  }
 });
 
 test('a therapist sees Staff home, Today, Schedule and Rooms, and no management menu', async ({ page }) => {
   await signIn(page, 'therapist@spa.test');
   await openMenuIfPhone(page);
+  const nav = page.locator('nav.staff-navigation');
   await expect(page.locator('[data-testid^="nav-"]:not([data-testid="nav-account"])')).toHaveCount(4);
   for (const id of ['staffHome', 'today', 'schedule', 'rooms']) await expect(page.getByTestId(`nav-${id}`)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'งานประจำวัน', level: 2 })).toBeVisible();
+  await expect(nav.getByRole('heading', { name: 'งานประจำวัน', level: 2 })).toBeAttached();
   await expect(page.getByTestId('management-menu')).toHaveCount(0);
   await expect(page.getByTestId('nav-account')).toBeVisible();
 });

@@ -52,7 +52,7 @@ test('the owner exports, then anonymises after typing the name; history and paym
   await signIn(page, 'owner@spa.test'); await page.goto(`/th/customers/${id}`);
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('export-json').click()]);
   const json = JSON.parse(readFileSync(await dl.path(), 'utf8'));
-  expect(Object.keys(json).sort()).toEqual(['bookings', 'notes', 'payments', 'profile']);
+  expect(Object.keys(json).sort()).toEqual(['bookings', 'notes', 'payments', 'preferences', 'profile', 'waitlist']);
   await page.getByTestId('anonymise-open').click();
   await page.getByTestId('anonymise-reason').fill('ลูกค้าขอลบข้อมูล');
   await page.getByTestId('anonymise-confirm-text').fill('ผิดชื่อ');

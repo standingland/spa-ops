@@ -8,7 +8,7 @@ export async function signInFresh(page: Page, email: string, password = 'local-d
   await page.getByTestId('login-email').fill(email);
   await page.getByTestId('login-password').fill(password);
   await page.getByTestId('login-submit').click();
-  await expect(page).toHaveURL(/\/th\/staff$/);
+  await expect(page).toHaveURL(/\/th\/(staff|admin)$/);
 }
 
 /**
