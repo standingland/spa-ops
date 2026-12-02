@@ -113,7 +113,7 @@ test('one whole day, from setup to the owner\'s report', async ({ page, browser 
     await m.getByTestId('move-confirm').click();
     await expect(card(m, 'คุณเดินทาง')).toHaveCount(0);
     await m.goto(`/th/calendar?day=${tomorrow}`);
-    await expect(card(m, 'คุณเดินทาง')).toHaveCount(1);
+    await expect(card(m, 'คุณเดินทาง').filter({ hasText: '11:00' })).toHaveCount(1);
     await m.goto(`/th/admin/therapists?week=${mondayOf(tomorrow)}`);
     const row = m.getByTestId('therapist-row').filter({ hasText: therapistName });
     const block = row.getByTestId('shift-block').and(m.locator(`[data-day="${tomorrow}"]`));
@@ -180,11 +180,11 @@ test('one whole day, from setup to the owner\'s report', async ({ page, browser 
     await row.getByTestId('room-deactivate-confirm').click();
     await expect(o.getByRole('alert').filter({ hasText: th.errors.CONFLICTS_WITH_BOOKINGS })).toBeVisible();
     await o.goto(`/th/calendar?day=${tomorrow}`);
-    await card(o, 'คุณเดินทาง').click();
+    await card(o, 'คุณเดินทาง').filter({ hasText: '11:00' }).click();
     await o.getByTestId('booking-move').click();
     await o.getByTestId('move-position').selectOption({ label: 'R1 · 1' });
     await o.getByTestId('move-confirm').click();
-    await expect(card(o, 'คุณเดินทาง')).toContainText('R1');
+    await expect(card(o, 'คุณเดินทาง').filter({ hasText: '11:00' })).toContainText('R1');
     await o.goto('/th/admin/rooms');
     const row2 = o.getByTestId('room-row').filter({ hasText: 'R7' });
     await row2.getByTestId('room-deactivate').click();

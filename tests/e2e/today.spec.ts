@@ -48,7 +48,7 @@ test('two desks, one booking: the second tap is told the screen was out of date'
 
 test('starting in a room that is still being cleaned is refused in plain words', async ({ page }) => {
   const a = await seedBookingNow({ roomCode: 'R1', customerName: 'คุณแรก' });
-  const z = await seedBooking({ roomCode: 'R1', customerName: 'คุณสอง', at: new Date(Date.now() + 105 * 60000).toISOString() });
+  const z = await seedBookingNow({ roomCode: 'R1', customerName: 'คุณสอง', inMinutes: 105, otherTherapist: true });
   await setStatusAsReception(a.id, 'completed');                              // R1 is now being cleaned
   await setStatusAsReception(z.id, 'checked_in');
   await signIn(page, 'reception@spa.test');

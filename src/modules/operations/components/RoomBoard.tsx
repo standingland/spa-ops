@@ -16,7 +16,7 @@ import { errorText, uiErrorKey } from '@/lib/errors';
 import { formatTime } from '@/lib/time';
 import { useLiveRefresh } from '@/lib/realtime';
 import { markRoomReady } from '../actions';
-import { filterRooms, summarizeRooms, type RoomFilter, type RoomTile } from '../rooms';
+import { filterRooms, summarizeRooms, type RoomTile } from '../rooms';
 import type { RoomStatus } from '../today';
 import { ReportForm } from './ReportForm';
 
@@ -56,8 +56,10 @@ export function RoomBoard({ tiles, categories, therapists, nextServices, initial
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
   }
 
-  const filter: RoomFilter = { q: f.q, status: (f.status || undefined) as RoomStatus | undefined, categoryId: f.category || undefined, zone: f.zone || undefined };
-  const visible = useMemo(() => filterRooms(tiles, filter), [tiles, f]); // eslint-disable-line react-hooks/exhaustive-deps
+  const visible = useMemo(
+    () => filterRooms(tiles, { q: f.q, status: (f.status || undefined) as RoomStatus | undefined, categoryId: f.category || undefined, zone: f.zone || undefined }),
+    [tiles, f.q, f.status, f.category, f.zone],
+  );
   const summary = useMemo(() => summarizeRooms(tiles), [tiles]);
   const unified = !f.compact && !f.zone;
   const zones = [...new Set(tiles.map((x) => x.zone).filter((z): z is string => !!z))].sort();

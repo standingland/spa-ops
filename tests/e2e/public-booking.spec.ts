@@ -62,6 +62,7 @@ test('a slot taken by someone else shows the taken message and keeps the choices
   await page.getByTestId('time-option').first().click();
   await page.getByTestId('book-line').click();
   await expect(page.getByTestId('booking-as')).toBeVisible();
+  await expect(page.getByTestId('time-option').first()).toHaveAttribute('aria-pressed', 'true');
   // another guest books the same slot first
   await admin.rpc('public_book', { p_line_user_id: 'U-other', p_line_name: 'Other', p_therapist_id: s.therapistId, p_service_id: s.serviceId, p_start: `${s.day}T10:00:00+07:00`, p_idempotency_key: crypto.randomUUID() });
   await page.getByTestId('book-confirm').click();
@@ -77,6 +78,7 @@ test('a therapist switched off after the page loaded gives a friendly message an
   await page.getByTestId('time-option').first().click();
   await page.getByTestId('book-line').click();
   await expect(page.getByTestId('booking-as')).toBeVisible();
+  await expect(page.getByTestId('time-option').first()).toHaveAttribute('aria-pressed', 'true');
   await admin.from('therapists').update({ public: false }).eq('id', s.therapistId);
   await page.getByTestId('book-confirm').click();
   await expect(page.getByTestId('book-error')).toBeVisible();
