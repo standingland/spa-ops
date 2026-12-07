@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import { Playfair_Display } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { CareersPage } from "@/modules/careers/CareersPage";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-});
 
 export const metadata: Metadata = {
   title: "ร่วมงานกับ Banyan Spa | รับสมัครเทอราปิสชาย",
@@ -26,9 +18,5 @@ export default async function Page({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return (
-    <div className={playfair.variable}>
-      <CareersPage locale={locale} />
-    </div>
-  );
+  return <CareersPage locale={locale} />;
 }

@@ -1,12 +1,13 @@
 .board {
-  --paper: #fffefa;
-  --banyan: #293d34;
-  --muted: #53645a;
-  --rule: #dbdfd6;
-  --sage: #e7eee5;
+  --paper: #ffffff;
+  --banyan: #141413;
+  --muted: #595750;
+  --rule: #e3e0d6;
+  --sage: #f0eee6;
+  --accent: #a6492d;
   margin-bottom: 1.25rem;
   border: 1px solid var(--rule);
-  border-radius: .65rem;
+  border-radius: 1rem;
   background: var(--paper);
   color: var(--banyan);
 }
@@ -17,7 +18,7 @@
   justify-content: space-between;
   gap: .75rem;
   flex-wrap: wrap;
-  padding: .9rem 1rem;
+  padding: .95rem 1.05rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -49,13 +50,13 @@
 }
 
 .headMeta a {
-  color: #375d4d;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .18em;
 }
 
 .body {
-  padding: 1rem;
+  padding: 1.05rem;
   display: grid;
   gap: 1rem;
 }
@@ -63,26 +64,26 @@
 .composer {
   display: grid;
   gap: .7rem;
-  padding: .85rem .95rem;
+  padding: .9rem 1rem;
   border: 1px solid var(--rule);
-  border-radius: .55rem;
-  background: #f8f7f2;
+  border-radius: .75rem;
+  background: #faf9f5;
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .composer[data-tone='note'] {
-  background: #fdf9ea;
-  border-color: #e6dbb2;
+  background: #fdf8ea;
+  border-color: #e6dbb6;
 }
 
 .composer[data-tone='alert'] {
-  background: #fbf1ec;
-  border-color: #e2c1b4;
+  background: #fbf0eb;
+  border-color: #e5c2b4;
 }
 
 .composer[data-tone='reminder'] {
-  background: #f1f6ee;
-  border-color: #c8d8c0;
+  background: #f1f5ec;
+  border-color: #cbd8c2;
 }
 
 .composerTop {
@@ -96,7 +97,7 @@
 .tones {
   display: inline-flex;
   align-items: center;
-  gap: .3rem;
+  gap: .35rem;
   flex-wrap: wrap;
 }
 
@@ -104,10 +105,10 @@
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  padding: .35rem .65rem;
+  padding: .35rem .68rem;
   border: 1px solid var(--rule);
-  border-radius: .4rem;
-  background: rgba(255, 255, 255, .72);
+  border-radius: .5rem;
+  background: rgba(255, 255, 255, .82);
   color: var(--banyan);
   font-size: .8125rem;
   font-weight: 500;
@@ -135,7 +136,7 @@
 }
 
 .toneDot[data-tone='note'] { background: #a68a2e; }
-.toneDot[data-tone='alert'] { background: #a0442a; }
+.toneDot[data-tone='alert'] { background: #c45d3e; }
 .toneDot[data-tone='reminder'] { background: #466e4e; }
 
 .charCount {
@@ -147,11 +148,11 @@
 .textarea {
   width: 100%;
   min-height: 4.5rem;
-  padding: .65rem .75rem;
-  border: 1px solid rgba(41, 61, 52, .18);
-  border-radius: .45rem;
-  background: rgba(255, 255, 255, .82);
-  color: #23211e;
+  padding: .68rem .8rem;
+  border: 1px solid rgba(20, 20, 19, .18);
+  border-radius: .55rem;
+  background: rgba(255, 255, 255, .88);
+  color: #141413;
   font: inherit;
   font-size: .925rem;
   line-height: 1.5;
@@ -159,11 +160,11 @@
 }
 
 .textarea::placeholder {
-  color: #6b645a;
+  color: #7c786e;
 }
 
 .textarea:focus-visible {
-  outline: 2px solid #375d4d;
+  outline: 2px solid #c45d3e;
   outline-offset: 1px;
   background: #ffffff;
 }
@@ -182,13 +183,13 @@
 }
 
 .postBtn {
-  padding: .55rem 1rem;
+  padding: .55rem 1.05rem;
   border: 1px solid var(--banyan);
-  border-radius: .45rem;
+  border-radius: .55rem;
   background: var(--banyan);
-  color: #ffffff;
+  color: #faf9f5;
   font-size: .85rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
@@ -196,7 +197,7 @@
 }
 
 .postBtn:hover:not(:disabled) {
-  background: #375d4d;
+  background: #2c2b28;
 }
 
 .postBtn:disabled {
@@ -206,10 +207,10 @@
 
 .error {
   padding: .6rem .8rem;
-  border: 1px solid #d9b0a3;
-  border-radius: .45rem;
-  background: #f9ece6;
-  color: #7c2e19;
+  border: 1px solid #e2b8aa;
+  border-radius: .55rem;
+  background: #fbf0eb;
+  color: #8f351f;
   font-size: .85rem;
 }
 
@@ -226,7 +227,7 @@
 
 .thread {
   margin-top: .2rem;
-  border-top: 1px solid rgba(41, 61, 52, .18);
+  border-top: 1px solid rgba(20, 20, 19, .14);
 }
 
 .thread summary {
@@ -243,15 +244,15 @@
   overflow-y: auto;
   margin-block: .75rem;
   padding-inline-start: .7rem;
-  border-inline-start: 2px solid rgba(41, 61, 52, .18);
+  border-inline-start: 2px solid rgba(20, 20, 19, .16);
   display: grid;
   gap: .65rem;
 }
 
 .replies li {
-  padding: .45rem .65rem;
-  border-radius: .35rem;
-  background: rgba(255, 255, 255, .66);
+  padding: .48rem .68rem;
+  border-radius: .45rem;
+  background: rgba(255, 255, 255, .72);
   overflow-wrap: anywhere;
 }
 
@@ -275,12 +276,12 @@
   flex-direction: column;
   gap: .55rem;
   min-width: 0;
-  padding: .9rem 1rem .95rem;
-  border: 1px solid #e3d49c;
-  border-radius: .45rem;
-  background: #fbf5de;
-  color: #23211e;
-  box-shadow: 0 2px 5px rgba(41, 61, 52, .06), 0 1px 1px rgba(41, 61, 52, .04);
+  padding: .95rem 1.05rem 1rem;
+  border: 1px solid #e6d7a6;
+  border-radius: .65rem;
+  background: #fdf8e8;
+  color: #141413;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .05);
   overflow: hidden;
 }
 
@@ -292,23 +293,23 @@
   right: 0;
   width: 1rem;
   height: 1rem;
-  background: linear-gradient(225deg, rgba(255, 254, 250, .9) 48%, rgba(41, 61, 52, .11) 50%, rgba(41, 61, 52, .05) 100%);
+  background: linear-gradient(225deg, rgba(255, 255, 255, .92) 48%, rgba(20, 20, 19, .1) 50%, rgba(20, 20, 19, .04) 100%);
   pointer-events: none;
 }
 
 .sticky[data-tone='note'] {
-  background: #fbf5de;
-  border-color: #e3d49c;
+  background: #fdf8e8;
+  border-color: #e6d7a6;
 }
 
 .sticky[data-tone='alert'] {
-  background: #f9ece6;
-  border-color: #dfb9aa;
+  background: #fbf0eb;
+  border-color: #e4bfb1;
 }
 
 .sticky[data-tone='reminder'] {
-  background: #ecf3e7;
-  border-color: #c3d4b9;
+  background: #eef4ea;
+  border-color: #c8d7bf;
 }
 
 .stickyTop {
@@ -326,7 +327,7 @@
   gap: .3rem;
   font-size: .78rem;
   line-height: 1.35;
-  color: #53645a;
+  color: #595750;
 }
 
 .toneLabel {
@@ -335,7 +336,7 @@
 }
 
 .sticky[data-tone='note'] .toneLabel { color: #6a5314; }
-.sticky[data-tone='alert'] .toneLabel { color: #863822; }
+.sticky[data-tone='alert'] .toneLabel { color: #9c3d22; }
 .sticky[data-tone='reminder'] .toneLabel { color: #2f5036; }
 
 .stickyTime {
@@ -346,7 +347,7 @@
   margin: 0;
   font-size: .925rem;
   line-height: 1.55;
-  color: #23211e;
+  color: #141413;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -360,16 +361,16 @@
   height: 1.75rem;
   margin: -.25rem -.25rem 0 0;
   border: 0;
-  border-radius: .35rem;
+  border-radius: .4rem;
   background: transparent;
-  color: #53645a;
+  color: #595750;
   cursor: pointer;
   transition: background-color 130ms ease, color 130ms ease;
 }
 
 .removeBtn:hover:not(:disabled) {
-  background: rgba(41, 61, 52, .1);
-  color: #23211e;
+  background: rgba(20, 20, 19, .08);
+  color: #141413;
 }
 
 .removeBtn:disabled {
@@ -393,8 +394,8 @@
 .strip {
   display: grid;
   gap: .75rem;
-  padding: 1rem;
-  border: 1px solid var(--line, #d9d2c5);
+  padding: 1.05rem;
+  border: 1px solid var(--line, #e3e0d6);
   border-radius: 1rem;
   background: var(--surface, #ffffff);
 }
@@ -408,28 +409,28 @@
 }
 
 .stripTitle {
-  font-family: var(--font-noto-serif), Georgia, serif;
+  font-family: var(--font-source-serif), var(--font-noto-serif), Georgia, serif;
   font-size: var(--text-heading, 1.25rem);
   line-height: var(--text-heading--line-height, 1.75rem);
-  color: var(--ink, #23211e);
+  color: var(--ink, #141413);
 }
 
 .stripSub {
   font-size: var(--text-caption, .8125rem);
-  color: var(--ink-muted, #6b645a);
+  color: var(--ink-muted, #595750);
 }
 
 .loginDialog {
   width: min(36rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   margin: auto;
-  padding: 1rem;
+  padding: 1.15rem;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 1.15rem;
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 1rem 3rem rgb(35 33 30 / .22);
+  box-shadow: 0 1.25rem 3.5rem rgba(20, 20, 19, .24);
 }
 
 .loginDialog[open] {
@@ -439,7 +440,8 @@
 }
 
 .loginDialog::backdrop {
-  background: rgb(35 33 30 / .5);
+  background: rgba(20, 20, 19, .52);
+  backdrop-filter: blur(4px);
 }
 
 .loginDialog .strip {

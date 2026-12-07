@@ -1,6 +1,6 @@
 import { Card } from '@/components/ui/card';
-import { Leaf } from '@/components/shell/Leaf';
 import { Wordmark } from '@/components/shell/Wordmark';
+import { Link } from '@/i18n/navigation';
 import { getBrand } from '@/lib/brand';
 import { LocaleSwitch } from '@/modules/identity/components/LocaleSwitch';
 import { LoginForm } from '@/modules/identity/components/LoginForm';
@@ -10,14 +10,21 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const brand = getBrand(process.env);
   const clock = clockCodeSchema.safeParse((await searchParams).clock);
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-surface-muted px-4">
-      <Leaf className="pointer-events-none absolute -bottom-8 -left-8 size-48 text-stone sm:size-64" />
-      <div className="relative flex justify-end py-4">
+    <main className="relative flex min-h-screen flex-col bg-surface-muted px-4">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between py-5">
+        <Link
+          href="/"
+          className="font-serif text-lg font-medium tracking-tight text-ink transition-colors hover:text-ink-muted"
+        >
+          {brand.name}
+        </Link>
         <LocaleSwitch query={clock.success ? { clock: clock.data } : undefined} />
-      </div>
-      <div className="relative mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 pb-12">
-        <Card className="flex flex-col gap-6 p-6">
-          <Wordmark name={brand.name} tagline={brand.tagline} />
+      </header>
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center pb-16">
+        <Card className="flex flex-col gap-6 rounded-2xl border-line bg-surface p-7 sm:p-8">
+          <div className="border-b border-line pb-5">
+            <Wordmark name={brand.name} tagline={brand.tagline} />
+          </div>
           <LoginForm clockCode={clock.success ? clock.data : undefined} />
         </Card>
       </div>

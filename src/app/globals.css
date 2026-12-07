@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #F6F2EA;
-  --stone: #D9D2C5;
-  --stone-dark: #6B645A;
-  --charcoal: #23211E;
-  --sage: #7C8A72;
-  --brass: #A68A56;
-  --clay: #8A5340;
+  /* Anthropic-inspired warm editorial palette: alabaster parchment, warm oat, deep charcoal ink, terracotta clay */
+  --ivory: #FAF9F5;
+  --oat: #F0EEE6;
+  --stone: #E3E0D6;
+  --stone-dark: #5C5A54;
+  --charcoal: #141413;
+  --sage: #5E7361;
+  --brass: #B57D3E;
+  --clay: #C45D3E;
+  --accent: #C45D3E;
+  --accent-strong: #A6492D;
+
   /* status colours: every status also carries a text label */
   --status-available: var(--sage);
   --status-reserved: var(--brass);
@@ -17,30 +22,30 @@
 
   /* semantic tokens (hex literals so the contrast test can read them) */
   --surface: #FFFFFF;
-  --surface-muted: #F6F2EA;
-  --ink: #23211E;
-  --ink-muted: #6B645A;
-  --line: #D9D2C5;
-  --line-strong: #6B645A;
-  --primary: #4F5D2F;
-  --primary-foreground: #F6F2EA;
-  --danger: #8A5340;
-  --focus: #23211E;
-  --radius: 0.5rem;
+  --surface-muted: #F0EEE6;
+  --ink: #141413;
+  --ink-muted: #595750;
+  --line: #E3E0D6;
+  --line-strong: #76736A;
+  --primary: #141413;
+  --primary-foreground: #FAF9F5;
+  --danger: #A83B28;
+  --focus: #141413;
+  --radius: 0.625rem;
 
-  /* light status tints; ink text must stay >= 4.5:1 on each */
-  --tint-available: #E3EAD9;
-  --tint-reserved: #F0E6CE;
-  --tint-occupied: #D8D5D0;
-  --tint-cleaning: #F0DDD5;
-  --tint-out-of-service: #E4E1DB;
-  --tint-requested: #E8E3D8;
-  --tint-confirmed: #F0E6CE;
-  --tint-checked-in: #E3EAD9;
-  --tint-in-treatment: #D8D5D0;
-  --tint-completed: #E4E1DB;
-  --tint-cancelled: #EDEAE4;
-  --tint-no-show: #F0DDD5;
+  /* light editorial status tints; ink (#141413) stays well above 4.5:1 on each */
+  --tint-available: #E6ECE2;
+  --tint-reserved: #F3E9D8;
+  --tint-occupied: #E4E1DA;
+  --tint-cleaning: #F4E2D8;
+  --tint-out-of-service: #ECEAE4;
+  --tint-requested: #EFECE3;
+  --tint-confirmed: #F3E9D8;
+  --tint-checked-in: #E6ECE2;
+  --tint-in-treatment: #E4E1DA;
+  --tint-completed: #ECEAE4;
+  --tint-cancelled: #F0EEE8;
+  --tint-no-show: #F4E2D8;
 }
 
 @theme inline {
@@ -74,125 +79,128 @@
   --color-tint-cancelled: var(--tint-cancelled);
   --color-tint-no-show: var(--tint-no-show);
   --radius-md: var(--radius);
-  --text-title: 1.75rem;
-  --text-title--line-height: 2.25rem;
+  --text-title: 1.875rem;
+  --text-title--line-height: 2.35rem;
   --text-heading: 1.25rem;
   --text-heading--line-height: 1.75rem;
   --text-body: 0.9375rem;
-  --text-body--line-height: 1.5rem;
+  --text-body--line-height: 1.55rem;
   --text-caption: 0.8125rem;
   --text-caption--line-height: 1.25rem;
-  --font-sans: var(--font-plex), system-ui, sans-serif;
-  --font-serif: var(--font-noto-serif), serif;
+  --font-sans: var(--font-plex), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-serif), Georgia, serif;
 }
 
 body {
   background: var(--ivory);
   color: var(--charcoal);
-  font-family: var(--font-plex), system-ui, sans-serif;
+  font-family: var(--font-plex), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
 }
-h1, h2, h3 { font-family: var(--font-noto-serif), serif; }
+h1, h2, h3 {
+  font-family: var(--font-source-serif), var(--font-noto-serif), Georgia, serif;
+  letter-spacing: -0.015em;
+}
 .tnum { font-variant-numeric: tabular-nums; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /*
- * The public booking pages: "Banyan at night". Only the semantic tokens change, so every shared component
- * (Button, Card, Alert, LocaleSwitch...) follows. Contrast is guarded by src/components/ui/contrast-night.test.ts.
+ * Dark editorial palette for public night/booking views: deep Anthropic obsidian charcoal with warm terracotta accent.
+ * Contrast is guarded by src/components/ui/contrast-night.test.ts.
  */
 .theme-night {
-  --ivory: #101A17;
-  --stone: #2B3A34;
-  --stone-dark: #A7B4AC;
-  --charcoal: #ECE4D3;
+  --ivory: #141413;
+  --stone: #2D2C29;
+  --stone-dark: #B5B1A6;
+  --charcoal: #FAF9F5;
   --sage: #8FA394;
-  --brass: #D4A24E;
-  --clay: #E0917A;
-  --surface: #1A2A25;
-  --surface-muted: #101A17;
-  --ink: #ECE4D3;
-  --ink-muted: #A7B4AC;
-  --line: #2F403A;
-  --line-strong: #6F8279;
-  --primary: #D4A24E;
-  --primary-foreground: #101A17;
-  --danger: #F0A08A;
-  --focus: #ECE4D3;
-  --teak: #4A3624;
+  --brass: #D9A05B;
+  --clay: #D97757;
+  --surface: #1E1D1B;
+  --surface-muted: #141413;
+  --ink: #FAF9F5;
+  --ink-muted: #B5B1A6;
+  --line: #33312D;
+  --line-strong: #737068;
+  --primary: #D97757;
+  --primary-foreground: #141413;
+  --danger: #E88B72;
+  --focus: #FAF9F5;
+  --teak: #3B342C;
   background: var(--surface-muted);
   color: var(--ink);
 }
 
-/* A doorway: a semicircular top over a near-square base, for therapist portraits. */
+/* Editorial portrait frame */
 .arch {
-  border-radius: 50% 50% 14px 14px / 37.5% 37.5% 14px 14px;
+  border-radius: 14px;
   aspect-ratio: 3 / 4;
   overflow: hidden;
 }
 
-/* The one entrance on the public pages: portraits rise into their doorways once, staggered by --i. */
 @keyframes arch-rise {
   from { clip-path: inset(100% 0 0 0); opacity: 0; }
   to { clip-path: inset(0 0 0 0); opacity: 1; }
 }
-.arch-reveal { animation: arch-rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.arch-reveal { animation: arch-rise 750ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
 @media (prefers-reduced-motion: reduce) {
   .arch-reveal { animation: none; }
 }
 
-/* A mark that draws itself when a booking is confirmed (an answer to the guest's action, so it may move). */
 @keyframes draw-check { from { stroke-dashoffset: 28; } to { stroke-dashoffset: 0; } }
 .draw-check { stroke-dasharray: 28; animation: draw-check 600ms 150ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .draw-check { animation: none; stroke-dashoffset: 0; }
 }
 
-.admin-workspace h1, .admin-workspace h2, .admin-workspace .font-serif { font-family: var(--font-plex), system-ui, sans-serif; }
+.admin-workspace h1, .admin-workspace h2 {
+  font-family: var(--font-source-serif), var(--font-noto-serif), Georgia, serif;
+}
 .admin-hub { max-width: 1200px; margin: 0 auto; }
 .admin-intro { margin: 0 0 1.5rem; }
-.admin-eyebrow { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
-.admin-intro .admin-eyebrow { color: var(--ink-muted); }
-.admin-intro h1 { margin-top: .35rem; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+.admin-eyebrow { display: block; font-size: .75rem; font-weight: 500; letter-spacing: .02em; }
+.admin-intro .admin-eyebrow { color: var(--clay); }
+.admin-intro h1 { margin-top: .35rem; font-size: clamp(1.9rem, 3.2vw, 2.65rem); font-weight: 500; line-height: 1.18; letter-spacing: -.025em; }
 .admin-intro p { margin-top: .5rem; color: var(--ink-muted); }
-.admin-hero { min-height: 210px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem); overflow: hidden; border-radius: 1.25rem; color: var(--primary-foreground); background: linear-gradient(120deg, color-mix(in srgb, var(--primary), black 25%), var(--primary)); }
-.admin-hero h2 { margin-top: .8rem; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; }
-.admin-hero p { margin-top: .45rem; }
-.admin-hero-mark { display: grid; width: 112px; height: 112px; flex: none; place-items: center; border: 1px solid #ffffff66; border-radius: 50%; background: #ffffff1c; }
-.admin-hero-mark svg { width: 46px; height: 46px; }
+.admin-hero { min-height: 200px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 4vw, 2.75rem); overflow: hidden; border-radius: 1.125rem; color: #FAF9F5; background: #141413; }
+.admin-hero h2 { margin-top: .75rem; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 500; }
+.admin-hero p { margin-top: .45rem; color: #C6C2B8; }
+.admin-hero-mark { display: grid; width: 104px; height: 104px; flex: none; place-items: center; border: 1px solid #3B3935; border-radius: 50%; background: #1F1E1C; color: #D97757; }
+.admin-hero-mark svg { width: 44px; height: 44px; }
 .admin-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.admin-tool { display: flex; min-height: 124px; height: 100%; align-items: flex-start; gap: 1rem; padding: 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: 0 3px 12px rgba(31, 55, 43, .035); transition: border-color .15s, transform .15s, box-shadow .15s; }
-.admin-tool:hover { border-color: var(--sage); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31, 55, 43, .07); }
-.admin-tool-icon { display: grid; width: 48px; height: 48px; flex: none; place-items: center; color: var(--primary); border-radius: .85rem; background: var(--tint-available); }
+.admin-tool { display: flex; min-height: 120px; height: 100%; align-items: flex-start; gap: 1rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1); }
+.admin-tool:hover { border-color: #C7C3B7; background: #FDFCF9; }
+.admin-tool-icon { display: grid; width: 44px; height: 44px; flex: none; place-items: center; color: var(--ink); border-radius: .75rem; background: var(--surface-muted); }
 .admin-tool-copy { min-width: 0; flex: 1; }
-.admin-tool-title { display: block; font-size: 1.05rem; font-weight: 700; }
-.admin-tool-description { display: block; margin-top: .35rem; color: var(--ink-muted); font-size: .9rem; line-height: 1.5; }
-.admin-tool-arrow { color: var(--primary); font-size: 1.25rem; }
+.admin-tool-title { display: block; font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+.admin-tool-description { display: block; margin-top: .35rem; color: var(--ink-muted); font-size: .9rem; line-height: 1.55; }
+.admin-tool-arrow { color: var(--clay); font-size: 1.2rem; }
 @media (max-width: 639px) {
   .admin-tools { grid-template-columns: 1fr; }
-  .admin-hero { min-height: 180px; }
+  .admin-hero { min-height: 170px; }
   .admin-hero-mark { width: 64px; height: 64px; }
   .admin-hero-mark svg { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .admin-tool { transition: none; } }
 
 /*
- * Counter screen modes. "dark" reuses the night palette; "oled" is true black (unlit pixels) with softened ink so
- * large static shapes burn in less. Booking tints are re-declared because the light ones assume dark text.
+ * Counter screen modes. "dark" uses Anthropic warm obsidian; "oled" is true black for burn-in protection.
  */
 .counter-dark, .counter-oled {
-  --stone-dark: #A7B4AC; --sage: #8FA394; --brass: #D4A24E; --clay: #E0917A;
-  --surface: #1A2A25; --surface-muted: #101A17; --ink: #ECE4D3; --ink-muted: #A7B4AC;
-  --line: #2F403A; --line-strong: #6F8279; --primary: #D4A24E; --primary-foreground: #101A17;
-  --danger: #F0A08A; --focus: #ECE4D3;
-  --tint-requested: #2E2B22; --tint-confirmed: #3A3320; --tint-checked-in: #213528;
-  --tint-in-treatment: #2B3340; --tint-completed: #262A27; --tint-cancelled: #222422; --tint-no-show: #3B2822;
+  --stone-dark: #B5B1A6; --sage: #8FA394; --brass: #D9A05B; --clay: #D97757;
+  --surface: #1E1D1B; --surface-muted: #141413; --ink: #FAF9F5; --ink-muted: #B5B1A6;
+  --line: #33312D; --line-strong: #737068; --primary: #D97757; --primary-foreground: #141413;
+  --danger: #E88B72; --focus: #FAF9F5;
+  --tint-requested: #2D2A23; --tint-confirmed: #383022; --tint-checked-in: #213026;
+  --tint-in-treatment: #282C33; --tint-completed: #262523; --tint-cancelled: #22211F; --tint-no-show: #3A2721;
   background: var(--surface-muted); color-scheme: dark;
 }
 .counter-oled {
-  --surface: #000; --surface-muted: #000; --ink: #D9D3C5; --ink-muted: #8A928C;
-  --line: #1D211F; --line-strong: #4B544F; --primary: #C9964A; --danger: #E8957F;
-  --tint-requested: #17160F; --tint-confirmed: #201B0E; --tint-checked-in: #0F1C14;
-  --tint-in-treatment: #121A26; --tint-completed: #121513; --tint-cancelled: #0E100F; --tint-no-show: #22130F;
+  --surface: #000000; --surface-muted: #000000; --ink: #E8E5DC; --ink-muted: #939087;
+  --line: #21201D; --line-strong: #52504A; --primary: #D97757; --danger: #E88B72;
+  --tint-requested: #171612; --tint-confirmed: #201B11; --tint-checked-in: #101A13;
+  --tint-in-treatment: #14171D; --tint-completed: #141412; --tint-cancelled: #0E0E0D; --tint-no-show: #221410;
 }
 .counter-shift { transition: transform 2.5s ease-in-out; transform: translate(var(--shift-x, 0), var(--shift-y, 0)); }
 @media (prefers-reduced-motion: reduce) { .counter-shift { transition: none; } }

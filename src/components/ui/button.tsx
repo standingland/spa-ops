@@ -3,14 +3,14 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/cn';
 
 const variants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-[var(--radius)] font-medium disabled:opacity-60 disabled:cursor-not-allowed',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] font-medium transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed',
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground',
-        secondary: 'border border-line-strong bg-surface text-ink',
-        danger: 'bg-danger text-white',
-        link: 'text-primary underline',
+        primary: 'bg-primary text-primary-foreground hover:bg-[#2C2B28]',
+        secondary: 'border border-line-strong bg-surface text-ink hover:bg-surface-muted',
+        danger: 'bg-danger text-white hover:bg-[#8E301F]',
+        link: 'text-primary underline underline-offset-4 hover:text-clay',
       },
       size: {
         md: 'min-h-11 px-4 text-body',
